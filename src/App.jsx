@@ -7,43 +7,53 @@ function App() {
 
   const inputChanged = (event) => {
     setTodo({...todo, [event.target.name]: event.target.value});
-  }
+  };
 
   const addTodo = () => {
     setTodos([...todos, todo]);
     setTodo({description: '', date: '', status: ''});
-  }
+  };
+
+  const clearTodos = () => {
+    setTodos([]);
+  };
 
   return (
     <>
       <h3>My Todolist</h3>
+
       <input 
-        placeholder="Description" 
-        name="description" 
-        value={todo.description} 
-        onChange={inputChanged} />
+        placeholder="Description"
+        name="description"
+        value={todo.description}
+        onChange={inputChanged}
+      />
       <input 
-        placeholder="Date" 
-        name="date" 
-        value={todo.date} 
-        onChange={inputChanged}/>
+        placeholder="Date"
+        name="date"
+        value={todo.date}
+        onChange={inputChanged}
+      />
       <input 
-        placeholder="Status" 
-        name="status" 
-        value={todo.status} 
-        onChange={inputChanged}/>
+        placeholder="Status"
+        name="status"
+        value={todo.status}
+        onChange={inputChanged}
+      />
+
       <button onClick={addTodo}>Add</button>
+      <button onClick={clearTodos}>Clear</button>
+
       <table>
         <tbody>
-        {
-        todos.map((todo, index) => 
-          <tr key={index}>
-            <td>{todo.description}</td>
-            <td>{todo.date}</td>
-            <td>{todo.status}</td>
-          </tr>)
-        }
-        </tbody> 
+          {todos.map((todo, index) =>
+            <tr key={index}>
+              <td>{todo.description}</td>
+              <td>{todo.date}</td>
+              <td>{todo.status}</td>
+            </tr>
+          )}
+        </tbody>
       </table>
     </>
   );
